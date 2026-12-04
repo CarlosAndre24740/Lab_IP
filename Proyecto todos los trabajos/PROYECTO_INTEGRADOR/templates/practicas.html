@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Prácticas{% endblock %}
+{% block contenido %}
+<h1>Prácticas</h1>
+<p>Ciclos, operadores lógicos, break/continue y manejo de excepciones.</p>
+<ul class="lista">
+  {% for a in archivos %}
+  <li>
+    <a href="{{ url_for('ver_codigo', categoria='practicas', nombre=a) }}">{{ a }}</a>
+    <a class="descarga" href="{{ url_for('descargar', categoria='practicas', nombre=a) }}">Descargar</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

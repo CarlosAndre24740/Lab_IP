@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block titulo %}Mascotas adoptadas{% endblock %}
+{% block contenido %}
+<h1>Mascotas adoptadas</h1>
+<p class="subtitulo">{{ mascotas|length }} mascota(s) ya tienen hogar.</p>
+
+<div class="cuadricula">
+  {% for m in mascotas %}
+  <article class="tarjeta mascota">
+    <div class="icono">{{ m.icono }}</div>
+    <h2>{{ m.nombre }}</h2>
+    <p class="etiqueta">{{ m.especie }} · {{ m.edad }} año(s)</p>
+    <p>Adoptante: <b>{{ m.adoptante }}</b></p>
+    <span class="estado adoptada">Adoptada</span>
+  </article>
+  {% else %}
+  <p class="vacio">Todavía no hay mascotas adoptadas.</p>
+  {% endfor %}
+</div>
+{% endblock %}

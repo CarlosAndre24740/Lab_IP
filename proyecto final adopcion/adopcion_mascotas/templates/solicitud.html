@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block titulo %}Solicitud de adopción{% endblock %}
+{% block contenido %}
+<h1>Solicitud de adopción</h1>
+
+<section class="tarjeta">
+  {% if mascotas %}
+  <form method="post">
+    <label for="id_mascota">Mascota que quiere adoptar</label>
+    <select id="id_mascota" name="id_mascota">
+      {% for m in mascotas %}
+      <option value="{{ m.id }}">{{ m.icono }} {{ m.nombre }} ({{ m.especie }})</option>
+      {% endfor %}
+    </select>
+
+    <label for="persona">Nombre de la persona interesada</label>
+    <input type="text" id="persona" name="persona" placeholder="Ej. Ana López">
+
+    <button type="submit" class="boton">Registrar solicitud</button>
+  </form>
+  {% else %}
+  <p class="vacio">No hay mascotas disponibles para solicitar.</p>
+  {% endif %}
+</section>
+
+<h2>Solicitudes registradas</h2>
+{% if solicitudes %}
+<table>
+  <tr><th>#</th><th>Persona</th><th>Mascota</th></tr>
+  {% for s in solicitudes %}
+  <tr><td>{{ loop.index }}</td><td>{{ s.persona }}</td><td>{{ s.mascota }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="vacio">Todavía no hay solicitudes.</p>
+{% endif %}
+{% endblock %}

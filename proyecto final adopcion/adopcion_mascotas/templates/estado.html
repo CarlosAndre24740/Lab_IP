@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block titulo %}Marcar como adoptada{% endblock %}
+{% block contenido %}
+<h1>Marcar mascota como adoptada</h1>
+
+<section class="tarjeta">
+  {% if mascotas %}
+  <form method="post" id="form-estado">
+    <label for="id_mascota">Mascota</label>
+    <select id="id_mascota" name="id_mascota">
+      {% for m in mascotas %}
+      <option value="{{ m.id }}">{{ m.icono }} {{ m.nombre }} ({{ m.especie }})</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="boton">Cambiar a adoptada</button>
+  </form>
+  <p class="ayuda">Si la mascota tiene una solicitud registrada, se guarda como su adoptante.</p>
+  {% else %}
+  <p class="vacio">No quedan mascotas disponibles. 🎉</p>
+  {% endif %}
+</section>
+{% endblock %}

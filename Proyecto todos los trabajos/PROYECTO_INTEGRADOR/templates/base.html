@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Proyecto Integrador{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+  <header>
+    <a class="logo" href="{{ url_for('index') }}">Proyecto Integrador</a>
+    <nav>
+      <a href="{{ url_for('index') }}">Inicio</a>
+      <a href="{{ url_for('actividades') }}">Actividades</a>
+      <a href="{{ url_for('programas') }}">Programas</a>
+    </nav>
+  </header>
+  <main>{% block contenido %}{% endblock %}</main>
+  <footer>Página de Carlos Andre Castanon Davila · 1°B<br>Python · Linux · Interfaces</footer>
+  <script src="{{ url_for('static', filename='js/funciones.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block titulo %}Mascotas disponibles{% endblock %}
+{% block contenido %}
+<h1>Mascotas disponibles</h1>
+
+<form method="get" class="busqueda">
+  <input type="text" name="q" value="{{ texto }}" placeholder="Buscar por nombre o especie...">
+  <button type="submit" class="boton">Buscar</button>
+  {% if texto %}<a class="boton secundario" href="{{ url_for('lista_disponibles') }}">Ver todas</a>{% endif %}
+</form>
+
+{% if texto %}
+  <p class="subtitulo">{{ mascotas|length }} resultado(s) para "{{ texto }}"</p>
+{% else %}
+  <p class="subtitulo">{{ total }} mascota(s) disponible(s)</p>
+{% endif %}
+
+<div class="cuadricula">
+  {% for m in mascotas %}
+  <article class="tarjeta mascota">
+    <div class="icono">{{ m.icono }}</div>
+    <h2>{{ m.nombre }}</h2>
+    <p class="etiqueta">{{ m.especie }} · {{ m.edad }} año(s)</p>
+    <p>{{ m.descripcion }}</p>
+    <span class="estado disponible">Disponible</span>
+  </article>
+  {% else %}
+  <p class="vacio">No se encontraron mascotas disponibles. 😿</p>
+  {% endfor %}
+</div>
+{% endblock %}

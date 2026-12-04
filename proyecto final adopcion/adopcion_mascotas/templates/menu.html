@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Menú principal{% endblock %}
+{% block contenido %}
+<h1>Menú principal</h1>
+<p class="subtitulo">Hay <b>{{ disponibles }}</b> mascota(s) esperando un hogar.</p>
+
+<div class="menu">
+  <a class="opcion" href="{{ url_for('registrar') }}"><span>➕</span>Registrar mascota</a>
+  <a class="opcion" href="{{ url_for('lista_disponibles') }}"><span>📋</span>Ver y buscar disponibles</a>
+  <a class="opcion" href="{{ url_for('solicitud') }}"><span>📝</span>Solicitud de adopción</a>
+  <a class="opcion" href="{{ url_for('estado') }}"><span>✅</span>Marcar como adoptada</a>
+  <a class="opcion" href="{{ url_for('adoptadas') }}"><span>🏠</span>Mascotas adoptadas</a>
+  <a class="opcion" href="{{ url_for('resumen') }}"><span>🔢</span>¿Cuántas quedan?</a>
+  <a class="opcion salir" href="{{ url_for('logout') }}"><span>🚪</span>Cerrar sesión</a>
+</div>
+{% endblock %}

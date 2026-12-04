@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar mascota{% endblock %}
+{% block contenido %}
+<h1>Registrar mascota</h1>
+<section class="tarjeta">
+  <form method="post">
+    <label for="nombre">Nombre</label>
+    <input type="text" id="nombre" name="nombre" value="{{ datos.get('nombre', '') }}" placeholder="Ej. Luna">
+
+    <label for="especie">Especie</label>
+    <input type="text" id="especie" name="especie" value="{{ datos.get('especie', '') }}" placeholder="Perro, Gato, Conejo, Ave...">
+
+    <label for="edad">Edad (en años)</label>
+    <input type="text" id="edad" name="edad" value="{{ datos.get('edad', '') }}" placeholder="Ej. 2 o 0.5">
+
+    <label for="descripcion">Descripción</label>
+    <textarea id="descripcion" name="descripcion" rows="3" maxlength="120" placeholder="Cuéntanos cómo es su carácter">{{ datos.get('descripcion', '') }}</textarea>
+    <p class="ayuda"><span id="contador">0</span> / 120 caracteres</p>
+
+    <button type="submit" class="boton">Guardar mascota</button>
+  </form>
+</section>
+{% endblock %}

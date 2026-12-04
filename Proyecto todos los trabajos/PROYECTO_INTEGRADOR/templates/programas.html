@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Programas{% endblock %}
+{% block contenido %}
+<h1>Programas</h1>
+<p>Los ejercicios funcionando: elige uno, escribe los datos y pulsa ejecutar. El código de cada uno está en <a href="{{ url_for('actividades') }}">Actividades</a>.</p>
+{% for grupo, programas in grupos.items() %}
+<h2>{{ grupo }}</h2>
+<div class="tarjetas">
+  {% for p in programas %}
+  <a class="tarjeta" href="{{ url_for('programa', pid=p.id) }}">
+    <h3>{{ p.titulo }}</h3>
+    <p>{{ p.descripcion }}</p>
+    <span class="origen">{{ p.origen }}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}

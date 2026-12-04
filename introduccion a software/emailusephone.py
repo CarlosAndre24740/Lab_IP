@@ -1,6 +1,6 @@
 #ejemplo Carlos Andre castanon
 class Patron:
-    def _init_(self, phone, email, name):
+    def __init__(self, phone, email, name):
         self.email = email
         self.phone = phone
         self.name = name
@@ -43,3 +43,5 @@ patron2.set_email("fabiola@example.com")
 print("Correo electrónico actualizado: " + patron2.get_email())
 patron2.set_phone("494-942-7800")
 print("Teléfono actualizado: " + patron2.get_phone())
+
+

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}{{ nombre }}{% endblock %}
+{% block contenido %}
+<p><a href="{{ url_for('actividades') }}">&larr; Volver a Actividades</a></p>
+<h1>{{ nombre }}</h1>
+<div class="acciones">
+  <button id="copiar" type="button">Copiar código</button>
+  <a class="descarga" href="{{ url_for('descargar', categoria=categoria, nombre=nombre) }}">Descargar</a>
+</div>
+<pre><code id="codigo">{{ codigo }}</code></pre>
+{% endblock %}

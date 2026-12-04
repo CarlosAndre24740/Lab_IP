@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Adopción de Mascotas{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+  {% if session.get('usuario') %}
+  <header class="barra">
+    <a class="logo" href="{{ url_for('menu') }}">🐾 Adopta un amigo</a>
+    <nav>
+      <a href="{{ url_for('menu') }}">Menú</a>
+      <a href="{{ url_for('lista_disponibles') }}">Disponibles</a>
+      <a href="{{ url_for('adoptadas') }}">Adoptadas</a>
+      <a class="salir" href="{{ url_for('logout') }}">Cerrar sesión</a>
+    </nav>
+  </header>
+  {% endif %}
+
+  <main class="contenedor">
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, texto in mensajes %}
+        <div class="mensaje {{ categoria }}">{{ texto }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    {% block contenido %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

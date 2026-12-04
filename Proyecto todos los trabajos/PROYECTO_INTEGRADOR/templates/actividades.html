@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block titulo %}Actividades{% endblock %}
+{% block contenido %}
+<h1>Actividades</h1>
+<p>Todos los códigos del curso. ¿Quieres verlos funcionando? Ve a <a href="{{ url_for('programas') }}">Programas</a>.</p>
+{% for titulo, categoria, archivos in grupos %}
+<h2>{{ titulo }}</h2>
+<ul class="lista">
+  {% for a in archivos %}
+  <li>
+    <a href="{{ url_for('ver_codigo', categoria=categoria, nombre=a) }}">{{ a }}</a>
+    <a class="descarga" href="{{ url_for('descargar', categoria=categoria, nombre=a) }}">Descargar</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,159 @@
+/* estilos.css - Diseño del Sistema de Adopción de Mascotas */
+:root {
+  --coral: #ff7a59;
+  --coral-oscuro: #e8613f;
+  --verde: #2a9d8f;
+  --oscuro: #264653;
+  --fondo: #fff7ef;
+  --blanco: #ffffff;
+  --gris: #6b7a80;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--fondo);
+  color: var(--oscuro);
+  line-height: 1.5;
+}
+
+h1 { margin: 0 0 6px; font-size: 1.9rem; }
+h2 { margin: 0 0 6px; font-size: 1.2rem; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Barra superior ---------- */
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: var(--oscuro);
+  color: var(--blanco);
+  padding: 14px 28px;
+}
+.logo { font-size: 1.25rem; font-weight: 700; }
+.barra nav a { margin-left: 18px; opacity: 0.85; }
+.barra nav a:hover { opacity: 1; }
+.barra nav a.salir { color: #ffb4a2; }
+
+.contenedor { max-width: 960px; margin: 0 auto; padding: 28px 20px 50px; }
+.subtitulo { color: var(--gris); margin: 0 0 22px; }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  background: var(--blanco);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(38, 70, 83, 0.1);
+  margin-bottom: 22px;
+}
+
+/* ---------- Formularios ---------- */
+label { display: block; font-weight: 600; margin: 14px 0 6px; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 2px solid #e6dccf;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--coral);
+}
+
+.fila { display: flex; gap: 10px; }
+.ayuda { color: var(--gris); font-size: 0.9rem; margin: 8px 0 0; }
+
+.boton {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 11px 24px;
+  background: var(--coral);
+  color: var(--blanco);
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.boton:hover { background: var(--coral-oscuro); }
+.boton.secundario { background: var(--verde); margin-top: 0; }
+.fila .boton { margin-top: 0; }
+
+/* ---------- Mensajes ---------- */
+.mensaje { padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-weight: 600; }
+.mensaje.ok { background: #d8f3ec; color: #1b6b60; }
+.mensaje.error { background: #ffe0d9; color: #a53a20; }
+
+/* ---------- Login ---------- */
+.login { max-width: 420px; margin: 40px auto; text-align: center; }
+.login form { text-align: left; }
+.login .boton { width: 100%; }
+.emoji-grande { font-size: 2.8rem; margin-bottom: 8px; }
+
+/* ---------- Menú ---------- */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+.opcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 12px;
+  background: var(--blanco);
+  border-radius: 16px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(38, 70, 83, 0.1);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.opcion span { font-size: 2.2rem; }
+.opcion:hover { transform: translateY(-4px); box-shadow: 0 8px 22px rgba(38, 70, 83, 0.18); }
+.opcion.salir { color: #a53a20; }
+
+/* ---------- Mascotas ---------- */
+.cuadricula {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+.mascota { text-align: center; margin-bottom: 0; }
+.mascota .icono { font-size: 3.2rem; }
+.etiqueta { color: var(--verde); font-weight: 600; margin: 0 0 10px; }
+.estado { display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 700; }
+.estado.disponible { background: #d8f3ec; color: #1b6b60; }
+.estado.adoptada { background: #ffe9c7; color: #8a5a00; }
+
+.busqueda { display: flex; gap: 10px; margin-bottom: 14px; }
+.busqueda .boton { margin-top: 0; }
+.vacio { color: var(--gris); font-style: italic; }
+
+/* ---------- Tabla ---------- */
+table { width: 100%; border-collapse: collapse; background: var(--blanco); border-radius: 12px; overflow: hidden; }
+th { background: var(--oscuro); color: var(--blanco); text-align: left; }
+th, td { padding: 12px 16px; }
+tr:nth-child(even) td { background: #fbf4ea; }
+
+/* ---------- Resumen ---------- */
+.cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 18px; }
+.cifra { text-align: center; color: var(--gris); font-weight: 600; margin-bottom: 0; }
+.cifra strong { display: block; font-size: 3rem; color: var(--coral); }
+.cifras + .tarjeta { margin-top: 22px; }
+.barra-progreso { background: #eadfce; border-radius: 20px; height: 18px; overflow: hidden; }
+.barra-progreso div { background: var(--verde); height: 100%; border-radius: 20px; }
+
+@media (max-width: 600px) {
+  .barra { padding: 12px 16px; }
+  .barra nav a { margin: 0 12px 0 0; }
+  .busqueda { flex-direction: column; }
+}

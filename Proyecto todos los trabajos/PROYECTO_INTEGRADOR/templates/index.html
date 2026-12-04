@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block contenido %}
+<section class="bienvenida">
+  <h1>¡Bienvenido profe Morgan!</h1>
+  <p class="autor">Esta página es de <strong>Carlos Andre Castanon Davila</strong> de 1°B</p>
+</section>
+<p>Ejercicios de Python: conversión de bases, números primos, ciclos, operadores lógicos, login, cajero automático y manejo de errores.</p>
+<div class="tarjetas">
+  <a class="tarjeta" href="{{ url_for('actividades') }}">
+    <h2>Actividades</h2>
+    <p>Todos los códigos ({{ total_codigos }} scripts): se pueden leer, copiar y descargar.</p>
+  </a>
+  <a class="tarjeta" href="{{ url_for('programas') }}">
+    <h2>Programas</h2>
+    <p>{{ total_programas }} programas funcionando: escribe los datos y mira el resultado.</p>
+  </a>
+</div>
+{% endblock %}

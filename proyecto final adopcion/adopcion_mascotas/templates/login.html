@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<section class="tarjeta login">
+  <div class="emoji-grande">🐕🐕🐕</div>
+  <h1>Sistema de Adopción de Mascotas</h1>
+  <p class="subtitulo">Inicia sesión para continuar</p>
+
+  <form method="post">
+    <label for="usuario">Usuario</label>
+    <input type="text" id="usuario" name="usuario" placeholder="admin" autofocus>
+
+    <label for="contrasena">Contraseña</label>
+    <div class="fila">
+      <input type="password" id="contrasena" name="contrasena" placeholder="••••">
+      <button type="button" id="ver-contrasena" class="boton secundario">Mostrar</button>
+    </div>
+
+    <button type="submit" class="boton">Entrar</button>
+  </form>
+  <p class="ayuda">Datos de prueba: usuario <b>admin</b> · contraseña <b>1234</b></p>
+</section>
+{% endblock %}

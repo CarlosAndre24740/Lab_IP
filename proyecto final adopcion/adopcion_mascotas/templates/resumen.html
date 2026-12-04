@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Resumen{% endblock %}
+{% block contenido %}
+<h1>¿Cuántas mascotas siguen disponibles?</h1>
+
+<div class="cifras">
+  <div class="tarjeta cifra"><strong>{{ disponibles }}</strong>Disponibles</div>
+  <div class="tarjeta cifra"><strong>{{ adoptadas }}</strong>Adoptadas</div>
+  <div class="tarjeta cifra"><strong>{{ solicitudes }}</strong>Solicitudes</div>
+</div>
+
+<section class="tarjeta">
+  <p>{{ porcentaje }}% de las {{ total }} mascotas registradas siguen disponibles.</p>
+  <div class="barra-progreso"><div style="width: {{ porcentaje }}%"></div></div>
+</section>
+{% endblock %}
